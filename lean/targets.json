@@ -24,6 +24,30 @@
           "value": "该猜想刻画指数型生成函数在每个下标 $2^m$ 处的整数系数的剩余类，模数随 $2^m$ 增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at zero and the zero exponent selects index one with modulus one. Integrality remains required in that case.",
+        "correspondence": {
+          "conclusion": "There is an integer whose rational cast equals the selected coefficient and whose residue modulo the same power is one.",
+          "correspondence": "The Lean conjuncts express both aspects of the OEIS integer congruence for the same selected coefficient.",
+          "definitions": "The exponential generating function has formal cosh numerator and one minus twice formal sinh denominator. Lean extracts the coefficient and scales it by the factorial.",
+          "hypotheses": "The exponent ranges over all natural numbers and the power series are formal over the rationals.",
+          "reviewer": "site-review-b1Ue5VNNj9YxGokzEKWfwTpylVrgWq02ilEDzyw47Vg",
+          "scope": "The target covers the full second conjecture. The first conjecture on odd primes is a distinct question.",
+          "source_statement": "OEIS A364822 COMMENTS, second conjecture, gives residue one modulo n when n is a natural power of two."
+        },
+        "dependencies": "The target uses Mathlib and the local formal series definitions. The separately cited fixed upstream theorem supplies the proof.",
+        "domains": "Natural numbers index the sequence and the exponent, coefficients initially lie in the rationals, and the witness and congruence lie in the integers.",
+        "evidence": {
+          "audit_sha256": "e32c69a4a65daf4fe0e332fe44fdc0cfc99c9bfbb8b1f4cfcb3028fc152a84bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "860fb251996c15d43c5e684be48d3c48a8ad3b546d8702dfd557beb1cea329f8"
+        },
+        "nonvacuity": "All exponents are quantified without antecedents, and the formal generating series exists because the denominator has constant coefficient one.",
+        "preparer": "site-publication-ebfca753f2cc4227cddfeefd85a35a6f917ebd7e",
+        "reviewer": "site-review-b1Ue5VNNj9YxGokzEKWfwTpylVrgWq02ilEDzyw47Vg",
+        "source_sha256": "d03766b04e2fd0a38e2475fb8f91746d1ada76cd799a12fa7b4a5abc30da0bd5",
+        "target_digest": "b2ea9e4a67293edca6cf85f0506d6f246512d94743a9255764a129f977fdfbbe"
+      },
       "source": {
         "authors": [
           "Mélika Tebni"
@@ -34,7 +58,7 @@
         "revision": "ebfca753f2cc4227cddfeefd85a35a6f917ebd7e",
         "sha256": "d03766b04e2fd0a38e2475fb8f91746d1ada76cd799a12fa7b4a5abc30da0bd5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2ea9e4a67293edca6cf85f0506d6f246512d94743a9255764a129f977fdfbbe"
     }
   }
