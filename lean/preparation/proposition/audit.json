@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the quotient has constant term one, in agreement with the first term in the OEIS list.",
+      "clause": "egf",
+      "conclusion": "The displayed identity uniquely specifies a(n) as n factorial times the ordinary coefficient of the stated quotient.",
+      "definitions": "The left side is an exponential generating function and the right side is the formal quotient of cosh by one minus twice sinh.",
+      "dependencies": "The target uses the formal series product, inverse and coefficient from Mathlib together with factorial and rational arithmetic.",
+      "hypotheses": "The series coefficients lie in the rationals, where factorials are nonzero and the denominator has a unit constant term.",
+      "nonvacuity": "Every natural index has a well-defined rational coefficient because the denominator admits a formal inverse.",
+      "quantifiers": "The series identity defines a at every natural index n, with the lower summation bound equal to zero.",
+      "scope_and_credit": "The OEIS A364822 heading supplies the exponential generating function and OFFSET supplies its starting index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even zero gives cosh constant coefficient one from 0! and sinh constant coefficient zero from its parity branch.",
+      "clause": "hyperbolic-series",
+      "conclusion": "At degree 2k the cosh coefficient is the reciprocal of (2k)! and at degree 2k+1 the sinh coefficient is the reciprocal of (2k+1)!.",
+      "definitions": "The even coefficient function implements cosh and the odd coefficient function implements sinh, with reciprocal factorial weights.",
+      "dependencies": "The fragment uses PowerSeries.mk, natural parity, rational inversion and factorials from Mathlib.",
+      "hypotheses": "Both series are formal over the rationals, so the definitions impose no hypothesis about convergence or values of x.",
+      "nonvacuity": "The even and odd branches together specify a rational coefficient at every degree for each of the two series.",
+      "quantifiers": "The formulas run over natural k and the Lean coefficient functions inspect every natural degree n.",
+      "scope_and_credit": "The frozen manuscript spells out the formal interpretations of the two functions in Tebni’s OEIS generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero constant term of sinh makes the inverse valid also at degree zero, where the factorial prefactor is one.",
+      "clause": "formal-inverse-and-coefficient",
+      "conclusion": "Multiplication by the inverse implements division, and the prefactor n factorial converts the ordinary coefficient into the exponential coefficient.",
+      "definitions": "The denominator is the series one minus twice the formal sinh series. Rational coefficients make its constant term one invertible.",
+      "dependencies": "The definition depends on the two local hyperbolic series and Mathlib’s formal series coefficient and inverse operations.",
+      "hypotheses": "The constant coefficient of the denominator follows from the coefficient definitions. It is established by them without an added premise.",
+      "nonvacuity": "The coefficient rule therefore defines a rational for every index used by the target, including the index one at exponent zero.",
+      "quantifiers": "The coefficient rule applies to every natural n and puts no lower bound beyond the natural type.",
+      "scope_and_credit": "This is the coefficient interpretation of the OEIS heading, also explicit in the Mathematica entry at local HTML line 304.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sequence offset zero and exponent zero are separate facts. The latter selects index one, while the coefficient at index zero is also defined.",
+      "clause": "index-domains-and-zero",
+      "conclusion": "At exponent zero the claim takes the value at index one and requires the integer witness even though congruence modulo one is automatic.",
+      "definitions": "The target evaluates the sequence at the natural index two to the m and takes the integer modulus two to the same exponent.",
+      "dependencies": "Natural exponentiation supplies the index and integer exponentiation supplies the modulus in Int.ModEq.",
+      "hypotheses": "Neither positivity of the exponent nor primality of the index appears as an assumption.",
+      "nonvacuity": "The binder includes exponent zero and all positive exponents, and the modulus is positive at each of those exponents.",
+      "quantifiers": "The sequence index n is natural, and the universal exponent m is natural with zero included.",
+      "scope_and_credit": "The second OEIS comment says natural number and the OFFSET supplies index zero. The fixed upstream claim explicitly covers the zero exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent zero the integer witness still concerns a(1). The OEIS list starts with a(0) equal to one and a(1) equal to two.",
+      "clause": "integrality",
+      "conclusion": "The witness has rational cast equal to a at the natural power of two, and the outer conjunction uses the same witness for congruence.",
+      "definitions": "The sequence coefficient is rational by construction, and equality to the rational cast of an integer states integrality precisely.",
+      "dependencies": "Lean uses the integer-to-rational coercion for the equality. The pinned proof records its integer value with num_cast.",
+      "hypotheses": "Integrality is part of what the target proves. The statement supplies no hypothesis that the selected coefficient is already integral.",
+      "nonvacuity": "The witness is constrained by exact equality in the rationals, so choosing an arbitrary congruent integer cannot satisfy the integrality requirement.",
+      "quantifiers": "An integer witness is existentially quantified inside the universal natural exponent binder, so it may depend on m.",
+      "scope_and_credit": "The integer comparison in the OEIS comment is made explicit here for the selected indices, matching the frozen manuscript and pinned claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent zero the modulus is one. For positive exponents it is the full power of two and the residue condition applies with that modulus.",
+      "clause": "residue-one",
+      "conclusion": "Lean states the affirmative residue-one congruence for that very witness, with modulus equal to the selected sequence index.",
+      "definitions": "The integer congruence says the modulus two to the m divides the difference between the witness and one.",
+      "dependencies": "The target uses Mathlib’s Int.ModEq for the congruence and the local generating function coefficient for the witness equality.",
+      "hypotheses": "The generating function uniquely specifies the coefficient and the original conjecture supplies no further premise.",
+      "nonvacuity": "At positive exponents the modulus is at least two, so the condition restricts the witness. The existence of an integer witness also applies at zero.",
+      "quantifiers": "Every natural m has an integer witness z satisfying both integrality and congruence, with no finite bound on m.",
+      "scope_and_credit": "This is the second conjecture in OEIS A364822 COMMENTS. The first comment on odd primes has a different input condition and residue.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "860fb251996c15d43c5e684be48d3c48a8ad3b546d8702dfd557beb1cea329f8",
+  "repository": "lean4human/L4H-20261210-105043-2EDB-TebniA364822PowerOfTwoCongruence",
+  "reviewer_operation": "site-review-b1Ue5VNNj9YxGokzEKWfwTpylVrgWq02ilEDzyw47Vg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading and OFFSET define the sequence, and the second conjecture in COMMENTS asks for residue one at every natural power-of-two index. The six clauses account for the exponential normalization, rational formal hyperbolic series, unit denominator, coefficient extraction, natural domains, integrality and affirmative congruence, including exponent zero. The preceding odd-prime conjecture specifies a distinct domain and residue and has its own archive coordinate, issue #18643. Tebni is credited for the OEIS entry, whose listed date is November 7, 2023. The archive identifies revision 25 and TrureTuring records the later formal proof separately.",
+  "source_digest": "d03766b04e2fd0a38e2475fb8f91746d1ada76cd799a12fa7b4a5abc30da0bd5",
+  "target_id": "proposition"
+}
